@@ -1,0 +1,7 @@
+.env
+dc_env/
+ffmpeg
+*.log
+*.zip
+__pycache__/
+.DS_Store
