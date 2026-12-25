@@ -1,4 +1,4 @@
-# KCDBot 🎵 - CURRENTLY BROKEN
+# KCDBot 🎵
 
 A simple Discord music bot that plays music in voice channels.
 
@@ -11,16 +11,14 @@ A simple Discord music bot that plays music in voice channels.
 
 ## Requirements
 
-- Python 3.8+
+- Python 3.13
 - Discord Bot Token
-
 ## Commands
 
 | Command | Description |
 |--------|-------------|
-| !play [song] | Play a song |
-| !pause | Pause the current song |
-| !resume | Resume playback |
-| !skip | Skip to next song |
-| !queue | Show the queue |
-| !leave | Disconnect the bot |
+| /play [song] | Play a song |
+| /skip | Skip to next song |
+| /stop | Stop playback and leave channel |
+| /queue | View upcoming songs in queue |
+
