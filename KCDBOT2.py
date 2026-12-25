@@ -27,10 +27,17 @@ def play_next(vc):
     if not queue or not vc.is_connected() or vc.is_playing() or vc.is_paused():
         return
     url, title = queue.popleft()
+    log = open("ffmpeg.log", "w")
     source = discord.FFmpegOpusAudio(
-        url, executable=FFMPEG, options="-vn",
+        url, executable=FFMPEG, stderr=log, options="-vn -loglevel info",
         before_options="-reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 5")
-    vc.play(source, after=lambda e: bot.loop.call_soon_threadsafe(play_next, vc))
+
+    def finished(error):
+        print(f"Finished: {title} | error: {error}")
+        bot.loop.call_soon_threadsafe(play_next, vc)
+
+    print(f"Starting: {title}")
+    vc.play(source, after=finished)
 
 @bot.tree.command(name="play", description="Play a song or add it to the queue")
 async def play(interaction: discord.Interaction, song_query: str):
