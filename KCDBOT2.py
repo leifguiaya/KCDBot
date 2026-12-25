@@ -75,4 +75,13 @@ async def on_ready():
     await bot.tree.sync()
     print(f"{bot.user} is online!")
 
+@bot.tree.command(name="queue", description="Show upcoming songs")
+async def show_queue(interaction: discord.Interaction):
+    songs = SONG_QUEUES.get(interaction.guild.id)
+    if not songs:
+        await interaction.response.send_message("The queue is empty.")
+        return
+    lines = [f"{i}. {title}" for i, (url, title) in enumerate(songs, 1)]
+    await interaction.response.send_message("\n".join(lines[:15]))
+
 bot.run(TOKEN)
